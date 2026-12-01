@@ -40,10 +40,11 @@ layout: default
 
 <v-clicks>
 
-- [ ] **The course in 5 minutes:** every module, the outcomes, how it's assessed · *7 min*
-- [ ] **Feedback on Lab 03** · *guided* — what went wrong most often, and the fix · *7 min*
-- [ ] **Capstone kickoff** · *facilitated* — what you build, how it's graded, your questions · *16 min*
-- [ ] **Start now** · *autonomous* — your first 30 minutes, on your own repo · *25 min*
+- [ ] **Recap** and today's outcomes · *3 min*
+- [ ] **The course in 12 minutes:** every module, in ideas and in practice · *12 min*
+- [ ] **Feedback on Lab 03** · *guided* — three mistakes, three fixes · *3 min*
+- [ ] **Capstone kickoff** · *facilitated* — what you build, how it's graded, your questions · *15 min*
+- [ ] **Start now** · *autonomous* — 8 min live on my screen, then 14 min on your own repo · *22 min*
 - [ ] **Did we get there?** and your plan to Monday · *5 min*
 
 </v-clicks>
@@ -97,7 +98,7 @@ transition: slide-left
 ---
 
 # Block 1
-## The course in 5 minutes
+## The course in 12 minutes
 
 ---
 ---
@@ -179,7 +180,7 @@ Three modules, three labs. The capstone puts all three in one repo.
 
 <v-clicks>
 
-- **DevOps** is a culture first (CALMS): the people who build software also run it.
+- **DevOps:** the people who build software also run it — a culture first, tools second.
 - **Git** stores snapshots: working tree → staging → commit.
 - A **branch** is just a pointer; work lands on `main` through a **pull request**.
 - **Fast feedback:** every push is checked automatically, in minutes.
@@ -187,14 +188,47 @@ Three modules, three labs. The capstone puts all three in one repo.
 </v-clicks>
 
 </div>
+<div v-click>
+
+### CALMS
+
+| | |
+|---|---|
+| **C**ulture | Dev and Ops own the service together |
+| **A**utomation | if you do it twice, script it |
+| **L**ean | small batches, less waiting |
+| **M**easurement | decide from data, not opinions |
+| **S**haring | knowledge and tools are shared |
+
+</div>
+</div>
+
+---
+---
+
+# Foundations in practice: one change, start to finish
+
+<div class="grid grid-cols-2 gap-6 text-sm">
 <div>
 
-```bash
-git status
-git add README.md
+```bash {1|2|3|4}
+git status                    # what changed?
+git add README.md             # stage it
 git commit -m "Document idempotence check"
-git push          # → checks run → pull request
+git push                      # share it
 ```
+
+</div>
+<div>
+
+<v-clicks>
+
+- `add` moves the change to **staging**; `commit` records a **snapshot**; `push` sends it to GitHub.
+- On GitHub, the push starts the **checks** — your practices were graded this way all term.
+- Green checks + a review → **merge** into `main`.
+- Small, frequent commits: easy to review, easy to undo. That's **Lean** in practice.
+
+</v-clicks>
 
 </div>
 </div>
@@ -238,6 +272,46 @@ docker compose up -d
 ---
 ---
 
+# Containers in practice: ~800 MB → ~15 MB
+
+<div class="grid grid-cols-2 gap-6 text-sm">
+<div>
+
+### Before — one stage
+
+```dockerfile
+FROM golang:1.23
+COPY app/ .
+RUN go build -o server .
+CMD ["./server"]
+```
+
+The compiler ships with the app: **~800 MB**.
+
+</div>
+<div v-click>
+
+### After — two stages
+
+```dockerfile
+FROM golang:1.23 AS builder
+COPY app/ .
+RUN CGO_ENABLED=0 go build -o /out/server .
+
+FROM alpine:3.20
+COPY --from=builder /out/server /usr/local/bin/
+USER appuser
+CMD ["server"]
+```
+
+Same binary, **~15 MB** — and nothing to attack but the app (Lecture 4).
+
+</div>
+</div>
+
+---
+---
+
 # Automation with Ansible · weeks 7–10
 
 <div class="grid grid-cols-2 gap-6 text-sm">
@@ -260,6 +334,42 @@ ansible-playbook -i inventories/staging site.yml --check --diff
 ansible-playbook -i inventories/production site.yml
 molecule test
 ```
+
+</div>
+</div>
+
+---
+---
+
+# Automation in practice: a task that lies
+
+<div class="grid grid-cols-2 gap-6 text-sm">
+<div>
+
+### Before
+
+```yaml
+- ansible.builtin.shell: >
+    echo "APP_ENV=prod" >> /tmp/app/.env
+```
+
+- Run it twice → the line is there **twice**.
+- Reports `changed` on **every** run — the recap can't be trusted.
+
+</div>
+<div v-click>
+
+### After
+
+```yaml
+- ansible.builtin.lineinfile:
+    path: /tmp/app/.env
+    line: APP_ENV=prod
+    create: true
+```
+
+- Describes the **state**, not the steps.
+- Second run: `ok`, **`changed=0`** — what Molecule's idempotence check and the capstone grader look for (Lecture 9).
 
 </div>
 </div>
@@ -298,6 +408,32 @@ jobs:
 
 </div>
 </div>
+
+---
+---
+
+# CI/CD in practice: the `needs:` chain
+
+```mermaid {scale: 0.8}
+flowchart LR
+  L[lint] --> T["test<br/>3.11 · 3.12"] --> B["build +<br/>smoke test"] --> S["scan<br/>Trivy"] --> P{"tag v*?"}
+  P -- yes --> G[("publish<br/>ghcr.io")]
+  P -- no --> X[stop]
+```
+
+```yaml
+  build:   { needs: test, … }
+  scan:    { needs: build, … }
+  publish: { needs: scan, if: "startsWith(github.ref, 'refs/tags/v')",
+             permissions: { contents: read, packages: write }, … }
+```
+
+<v-clicks>
+
+- A red job stops everything after it: no image from failing tests, no publish of a vulnerable image.
+- Only `publish` can write — and only for a release tag (Lab 03).
+
+</v-clicks>
 
 ---
 ---
@@ -397,257 +533,23 @@ transition: slide-left
 ## Feedback on Lab 03
 
 ---
-layout: center
-class: text-center
 ---
 
-# Poll in chat
+# Feedback on Lab 03: three mistakes, three fixes
 
-<div class="text-2xl mt-6 max-w-2xl mx-auto">
-Which Lab 03 check failed for <b>you</b> first?
-</div>
+<div class="text-sm opacity-70 mb-2">From the grader's first run on each of your 68 pipelines — 45 were already 100.</div>
 
-<div class="mt-6 text-lg opacity-70">
-publish · ruff · test report · permissions · build / scan · none — 100 first time
-</div>
-
-<div v-click class="mt-10 text-lg">
-Keep your answer. Next slide: what 68 repos say.
-</div>
-
----
----
-
-# Lab 03 in numbers
-
-<div class="grid grid-cols-2 gap-8 text-sm mt-2">
-<div>
-
-| | |
-|---|---|
-| repositories | **68** |
-| graded runs (`classroom.yml`) | **391** |
-| 100 on the **first** pipeline push | **45** of 68 |
-| best on-time run = **100** | **67** of 68 |
-
-</div>
-<div v-click>
-
-Checks that failed on the **first** push of a `ci.yml`:
-
-| Check | Repos | of which |
+| Mistake | Wrong | Right |
 |---|---|---|
-| publish | 20 | 13 our bug · 5 not written yet |
-| code: ruff / pytest | 11 | |
-| test report | 6 | 2 our bug · 3 not written yet |
-| least privilege | 5 | |
-| build, scan | 5 | not written yet |
+| **ruff fails** <span class="opacity-60">(10)</span> | `import os` left in, never used | delete it; run `ruff check --isolated .` before you push |
+| **Least privilege left as a TODO** <span class="opacity-60">(5)</span> | no top-level `permissions:` / `concurrency:` | `permissions: { contents: read }` + `concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }` |
+| **Test report missing** <span class="opacity-60">(4)</span> | `--cov-report=xml`, upload without `if: always()` | `--junitxml=report-<ver>.xml`, `upload-artifact` with `if: always()` |
+
+<div v-click class="mt-6 text-sm">
+
+**Our mistakes, too:** the grader misread `docker push "$IMAGE"` and lines split with `\`. Fixed on 25 Nov, re-graded automatically; the 21–24 Nov minutes outage runs were counted on time.
 
 </div>
-</div>
-
-<div v-click class="mt-6 text-center">
-Push, read the <code>FAIL:</code> lines, fix, push: by the deadline, everyone but one was at 100.
-</div>
-
----
----
-
-# Mistake 1 — ruff fails (10 of 68)
-
-<div class="grid grid-cols-2 gap-6 text-sm">
-<div>
-
-### Pushed
-
-```python
-import os  # TODO 3: ruff flags this
-
-from flask import Flask, jsonify, request
-```
-
-```text
-$ ruff check --isolated .
-notes/__init__.py:3:8: F401 `os` imported
-but unused
-```
-
-</div>
-<div v-click>
-
-### Fix
-
-```python
-from flask import Flask, jsonify, request
-```
-
-Run the **grader's** commands before you push:
-
-```bash
-ruff check --isolated .
-pytest --cov=notes --cov-fail-under=80
-```
-
-Ten seconds locally, instead of a round trip through CI.
-
-</div>
-</div>
-
----
----
-
-# Mistake 2 — the last TODO left as a TODO (5 of 68)
-
-<div class="grid grid-cols-2 gap-6 text-sm">
-<div>
-
-### Pushed
-
-```yaml
-# TODO 10: least privilege for the whole
-#          workflow (contents: read), and a
-#          concurrency group that cancels a
-#          run when a newer push arrives.
-
-jobs:
-  lint:
-```
-
-Every job gets the token's default permissions; three quick pushes
-run three full pipelines.
-
-</div>
-<div v-click>
-
-### Fix
-
-```yaml
-permissions:
-  contents: read
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
-jobs:
-  lint:
-    timeout-minutes: 5
-```
-
-Then `packages: write` (+ `contents: read`) on **publish only**.
-
-</div>
-</div>
-
----
----
-
-# Mistake 3 — half a pipeline (5 of 68)
-
-<div class="grid grid-cols-2 gap-6 text-sm">
-<div>
-
-### Pushed
-
-```yaml
-on:
-  push:
-    branches: [main]
-
-jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - run: ruff check .
-```
-
-- no `pull_request`, no tags
-- `lint` without checkout: there's no code on the runner
-- no `build` / `scan` / `publish` yet
-
-</div>
-<div v-click>
-
-### Fix
-
-```yaml
-on:
-  push:
-    branches: [main]
-    tags: ["v*"]
-  pull_request:
-    branches: [main]
-
-jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-```
-
-Pushing early is good. Read the grader's `FAIL:` lines: they list what's
-still missing.
-
-</div>
-</div>
-
----
----
-
-# Mistake 4 — a test report that isn't one
-
-<div class="grid grid-cols-2 gap-6 text-sm">
-<div>
-
-### Pushed
-
-```yaml
-- run: pytest --cov --cov-fail-under=80 --cov-report=xml
-- uses: actions/upload-artifact@v4
-  with:
-    name: coverage-${{ matrix.python-version }}
-    path: coverage.xml
-```
-
-- a coverage file, not a **test report**
-- no `if: always()`: when tests fail, the report is lost — exactly when you need it
-
-</div>
-<div v-click>
-
-### Fix
-
-```yaml
-- run: >
-    pytest --cov=notes --cov-fail-under=80
-    --junitxml=report-${{ matrix.python-version }}.xml
-- uses: actions/upload-artifact@v4
-  if: always()
-  with:
-    name: report-${{ matrix.python-version }}
-    path: report-${{ matrix.python-version }}.xml
-```
-
-One artifact per Python version: same name twice → upload conflict.
-
-</div>
-</div>
-
----
----
-
-# Feedback on us: our mistakes, too
-
-<v-clicks>
-
-- **Publish** was the most-failed check — but in **13 of 20** cases your YAML was right. The grader didn't resolve variables: `docker push "$IMAGE"`.
-- Commands split over lines with `\` weren't read as one line: 2 test reports were marked missing (`pytest … \` ↵ `--junitxml=…`).
-- Both fixed on **25 Nov**, the grader update was pushed to your repos, and scores were **re-graded automatically**. Nothing for you to do.
-- The GitHub Actions minutes outage, **21–24 Nov**: fixed; blocked runs were re-run and counted **on time**.
-- If a grader message looks wrong to you: ask. A grader can have bugs too.
-
-</v-clicks>
 
 ---
 layout: section
@@ -907,19 +809,18 @@ scripts/my-ports.sh     # your two ports
 
 # 4 · The pipeline (11)
 
-| Job | Runs on | After |
+| Job (one job each is fine) | Runs on | After |
 |---|---|---|
-| lint → test → build + smoke → scan | as in Lab 03 | — |
-| molecule: `molecule test` for the role | | |
-| deploy-staging | push to `main` | scan |
+| lint + test (`ruff`, pytest ≥ 80 %, one Python version) | push to `main`, tag `v*` | — |
+| build + smoke + scan (Trivy) | push to `main`, tag `v*` | tests |
+| deploy-staging + `molecule test` | push to `main` | scan |
 | publish → GHCR | tag `v*` | scan |
 | deploy-production · `environment: production` | tag `v*` | publish |
 
 <v-clicks>
 
+- Only `main` is graded; report edits (`docs/**`) skip the pipeline. Few big jobs: each is billed per started minute.
 - Trivy fails on **HIGH** too. Guardrails as in Lab 03: `permissions`, `concurrency`, `timeout-minutes`.
-- Each job is billed **rounded up to a minute**, from one budget for the whole course: a few bigger jobs beat many small ones.
-- The grader runs on pushes to **`main`** only.
 
 </v-clicks>
 
@@ -1161,7 +1062,26 @@ transition: slide-left
 ---
 ---
 
-# Your first 30 minutes (1/2)
+# Live: the first 8 minutes, on my screen
+
+<v-clicks>
+
+1. **Maru** → "Capstone — Ship It End to End" → **Accept** → accept the GitHub invite
+2. **Clone** the private repo under `weeebdev-edu`
+3. `scripts/my-ports.sh` and `scripts/my-questions.sh` — my ports, my three questions
+4. **Push** one small commit to `main`
+5. **Actions** → the `classroom.yml` run → read the first `FAIL:` lines — that's the to-do list
+
+</v-clicks>
+
+<div v-click class="mt-8 text-sm opacity-70">
+Just watch for now. You do exactly this in the next 14 minutes.
+</div>
+
+---
+---
+
+# Your turn (1/2)
 
 ```bash {1|2-3|4-6|7-8}
 # 1. Maru → "Capstone — Ship It End to End" → Accept → accept the GitHub invite
@@ -1184,7 +1104,7 @@ scripts/my-questions.sh                  # your three video questions
 ---
 ---
 
-# Your first 30 minutes (2/2)
+# Your turn (2/2)
 
 ```bash {1-2|3-4|5-7}
 # 2. Containerfile: multi-stage, non-root, HEALTHCHECK
@@ -1203,6 +1123,25 @@ git add . && git commit -m "Image and Compose stack" && git push
 - Read them in **Actions → the `classroom.yml` run → Summary**; the score shows up in Maru.
 
 </v-clicks>
+
+---
+layout: center
+class: text-center
+---
+
+# While you work
+
+<div class="text-2xl mt-6 max-w-2xl mx-auto">
+Post your <b>first <code>FAIL:</code> line</b> in the chat.
+</div>
+
+<div v-click class="mt-8 text-lg max-w-2xl mx-auto">
+I'll go through them by name — most of them have a one-line fix.
+</div>
+
+<div v-click class="mt-6 text-sm opacity-70">
+Stuck before you get a FAIL line? Post where you are: accept, clone, or push.
+</div>
 
 ---
 ---
