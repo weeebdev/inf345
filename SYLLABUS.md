@@ -82,8 +82,8 @@ repository, created for you in Maru (maru.o0o7.com).
 | 11 | CI/CD concepts & GitHub Actions basics | Lecture & hands-on lab |
 | 12 | Building & testing pipelines | Lecture & hands-on lab |
 | 13 | Security scanning & module wrap-up | Lab work — **Lab 03 due** |
-| 14 | Capstone integration work session | Project work |
-| 15 | Capstone demos & course wrap-up | Project presentations — **Capstone due** |
+| 14 | Capstone kickoff & integration work session | Lecture & project work |
+| 15 | Course wrap-up | **Capstone due** Mon 7 Dec, 23:59: code, report and video |
 
 Only Weeks 1-3 have built lectures so far (`lectures/01-intro/`,
 `lectures/02-git-github/`, `lectures/03-containers-101/`); the rest of the
@@ -100,7 +100,7 @@ a 1-hour practice session (~2h lecture + 1h practice per week) — see
 | Write | A secure, non-root Containerfile/Dockerfile | Weekly practices, autograded via CI (build, run, non-root check); Lab 01 via RHA DO188 |
 | Write | An idempotent Ansible playbook | Lab 02 via RHA RH294 guided labs |
 | Build | A working CI/CD pipeline in GitHub Actions | Lab 03, autograded via CI |
-| Adapt | Existing DevOps tooling/configuration to a new problem | Capstone project + demo |
+| Adapt | Existing DevOps tooling/configuration to a new problem | Capstone project, report + video presentation |
 
 ## Planned Learning Activities and Teaching Method
 
@@ -134,7 +134,7 @@ of Practice on Assessments.*
 | Lab 03 — CI/CD | Autograded GitHub Actions pipeline (no RHA equivalent exists for this topic) | 1 | 15 |
 | Weekly practice sessions | 1-hour in-class exercise each lesson, autograded on push to your practice repo. 1 point each; your best 10 count | ~15 | 10 |
 | Attendance | Present in lecture + practice (lecture: pass the lecture quiz; practice: complete the week's practice). 5 points × your attendance rate | ~15 | 5 |
-| Final Exam — Capstone Project | Mandatory final assessment, delivered in project format (per policy, a project may substitute for a written exam): integration project + demo | 1 | 40 |
+| Final Exam — Capstone Project | Mandatory final assessment, delivered in project format (per policy, a project may substitute for a written exam): integration project (code 40 %, autograded) + written report (30 %) + recorded video presentation (30 %) | 1 | 40 |
 | **Total** | | | **100** |
 
 **How you submit GitHub work:** in **Maru** (maru.o0o7.com), sign
@@ -157,10 +157,11 @@ and compliance purposes.
 alongside the capstone brief once written.
 
 **Exam format description:** the Final Exam is delivered as a capstone
-project + live demo rather than a written exam, per the project-substitution
-policy. Students integrate containers (Podman/Docker), automation (Ansible),
-and a CI/CD pipeline into one working project and must be able to explain
-and defend their own work during the demo.
+project, a written report and a recorded video presentation rather than a
+written exam, per the project-substitution policy. Students integrate
+containers (Podman/Docker), automation (Ansible), and a CI/CD pipeline into
+one working project, and in the video they demonstrate a release and answer
+three questions about their own work. Details: `labs/04-capstone/README.md`.
 
 ## Student Workload
 
@@ -184,7 +185,7 @@ Academic Integrity. Autograder scores come from the Actions run on your
 practice repository — editing the grading workflow voids that attempt.
 Discussing concepts and approaches with classmates is
 encouraged; submitting code you didn't write or understand is not, and
-capstone demos include being able to explain your own work.
+the capstone video includes explaining your own work.
 
 ## Late/Non Submission and Attendance Policy
 

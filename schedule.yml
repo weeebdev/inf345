@@ -84,12 +84,12 @@ weeks:
   - week: 14
     module: capstone
     topic: Capstone integration work session
-    activity: Project work
-    lecture: null
+    activity: Lecture & project work
+    lecture: lectures/14-capstone-kickoff/slides.md
     lab_due: null
   - week: 15
     module: capstone
-    topic: Capstone demos & course wrap-up
-    activity: Project presentations
+    topic: Course wrap-up
+    activity: "Capstone due Mon 7 Dec, 23:59: code, report and video"
     lecture: null
     lab_due: labs/04-capstone
