@@ -28,6 +28,7 @@
     "build:10": "slidev build lectures/10-ansible-production/slides.md --out dist/10-ansible-production --base /inf345/10-ansible-production/",
     "build:11": "slidev build lectures/11-cicd-github-actions/slides.md --out dist/11-cicd-github-actions --base /inf345/11-cicd-github-actions/",
     "build:12": "slidev build lectures/12-building-testing-pipelines/slides.md --out dist/12-building-testing-pipelines --base /inf345/12-building-testing-pipelines/",
+    "build:13": "slidev build lectures/13-security-scanning/slides.md --out dist/13-security-scanning --base /inf345/13-security-scanning/",
     "build:14": "slidev build lectures/14-capstone-kickoff/slides.md --out dist/14-capstone-kickoff --base /inf345/14-capstone-kickoff/",
     "export:01": "slidev export lectures/01-intro/slides.md --output pdfs/01-intro.pdf",
     "export:02": "slidev export lectures/02-git-github/slides.md --output pdfs/02-git-github.pdf",
@@ -41,8 +42,9 @@
     "export:10": "slidev export lectures/10-ansible-production/slides.md --output pdfs/10-ansible-production.pdf",
     "export:11": "slidev export lectures/11-cicd-github-actions/slides.md --output pdfs/11-cicd-github-actions.pdf",
     "export:12": "slidev export lectures/12-building-testing-pipelines/slides.md --output pdfs/12-building-testing-pipelines.pdf",
+    "export:13": "slidev export lectures/13-security-scanning/slides.md --output pdfs/13-security-scanning.pdf",
     "export:14": "slidev export lectures/14-capstone-kickoff/slides.md --output pdfs/14-capstone-kickoff.pdf",
-    "export:all": "npm run export:01 && npm run export:02 && npm run export:03 && npm run export:04 && npm run export:05 && npm run export:06 && npm run export:07 && npm run export:08 && npm run export:09 && npm run export:10 && npm run export:11 && npm run export:12 && npm run export:14"
+    "export:all": "npm run export:01 && npm run export:02 && npm run export:03 && npm run export:04 && npm run export:05 && npm run export:06 && npm run export:07 && npm run export:08 && npm run export:09 && npm run export:10 && npm run export:11 && npm run export:12 && npm run export:13 && npm run export:14"
   },
   "devDependencies": {
     "@iconify-json/logos": "^1.2.14",

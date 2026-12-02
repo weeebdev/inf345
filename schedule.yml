@@ -79,7 +79,7 @@ weeks:
     module: cicd
     topic: Security scanning & module wrap-up
     activity: Lab work
-    lecture: null
+    lecture: lectures/13-security-scanning/slides.md
     lab_due: labs/03-cicd-pipeline
   - week: 14
     module: capstone
