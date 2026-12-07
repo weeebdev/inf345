@@ -42,7 +42,7 @@ layout: default
 - [ ] **Recap** and today's outcomes · *3 min*
 - [ ] **Your grade from here:** what's final, what's still being read, what to check · *8 min*
 - [ ] **A blameless postmortem** · *facilitated* — of your own capstone · *15 min*
-- [ ] **Game:** the whole course in 10 questions · *10 min*
+- [ ] **Looking back:** the course in one picture, one sentence per module, a quick check · *10 min*
 - [ ] **Where to go next:** what DevOps looks like after this course · *15 min*
 - [ ] **Did we get there?** your feedback, and goodbye · *7 min*
 
@@ -293,32 +293,7 @@ transition: slide-left
 ---
 
 # Block 3
-## The whole course in 10 questions
-
----
-layout: center
-class: text-center
----
-
-# Game time 🎮
-
-<div class="text-2xl mt-6">
-<b>maru.o0o7.com/live</b> → enter the PIN
-</div>
-
-<div class="mt-6 text-lg opacity-80">
-Sign in with your university Google account, in a <b>laptop browser tab</b> — not on your phone.
-</div>
-
-<div class="mt-8 text-sm opacity-60">
-10 questions · 20 seconds each · Git, containers, Ansible, CI/CD
-</div>
-
-<!--
-~10 min. Maru host window: INF 345 → the game → Run live, ~60 s lobby. Counts as today's attendance.
-After each reveal: the biggest WRONG bar → "what makes it tempting?" Silent → explain the trap, move on.
-After question 10: END. Maru won't load → backup slide at the very end.
--->
+## Looking back
 
 ---
 ---
@@ -401,6 +376,29 @@ After question 10: END. Maru won't load → backup slide at the very end.
 - **DevOps** <span v-click class="opacity-70">— the people who build it also run it, and automate the path in between.</span>
 
 </v-clicks>
+
+---
+layout: center
+class: text-center
+---
+
+# Quick check
+
+<div class="text-left text-base max-w-3xl mx-auto mt-4">
+
+1. A branch in Git is… **A** a copy of the repo · **B** a pointer to a commit · **C** a folder · **D** a pull request
+2. In a multi-stage build, the final image contains… **A** every stage · **B** only what you `COPY --from` · **C** the compiler · **D** the build cache
+3. A second Ansible run reports `changed=0`. That shows… **A** nothing ran · **B** it failed · **C** it's idempotent · **D** the host is down
+4. Publish runs only after the scan because of… **A** `needs:` · **B** `on:` · **C** `permissions:` · **D** job order in the file
+5. Where do production database passwords belong? **A** `.env` in git · **B** the Containerfile · **C** CI secrets · **D** the README
+
+</div>
+
+<div class="mt-6 text-lg opacity-70">One letter per question in chat: e.g. <code>A B C D A</code></div>
+
+<!--
+Answers: B B C A C. After the letters are in: the most-missed one → "what makes it tempting?"
+-->
 
 ---
 layout: section
@@ -575,27 +573,3 @@ layout: end
 
 Keep shipping: commit → tested image → running deployment.
 It was a pleasure to teach you.
-
----
-layout: center
-class: text-center
----
-
-# Backup · if the game won't load
-
-<div class="text-left text-base max-w-3xl mx-auto mt-4">
-
-1. A branch in Git is… **A** a copy of the repo · **B** a pointer to a commit · **C** a folder · **D** a pull request
-2. In a multi-stage build, the final image contains… **A** every stage · **B** only what you `COPY --from` · **C** the compiler · **D** the build cache
-3. A second Ansible run reports `changed=0`. That shows… **A** nothing ran · **B** it failed · **C** it's idempotent · **D** the host is down
-4. Publish runs only after the scan because of… **A** `needs:` · **B** `on:` · **C** `permissions:` · **D** job order in the file
-5. Where do production database passwords belong? **A** `.env` in git · **B** the Containerfile · **C** CI secrets · **D** the README
-
-</div>
-
-<div class="mt-6 text-lg opacity-70">One letter per question in chat: e.g. <code>A B C D A</code></div>
-
-<!--
-Answers: B B C A C. Use only if Maru live fails. No game = no automatic attendance today;
-take it from the chat answers instead.
--->
