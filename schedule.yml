@@ -91,5 +91,5 @@ weeks:
     module: capstone
     topic: Course wrap-up
     activity: "Capstone due Mon 7 Dec, 23:59: code, report and video"
-    lecture: null
+    lecture: lectures/15-course-wrap-up/slides.md
     lab_due: labs/04-capstone
